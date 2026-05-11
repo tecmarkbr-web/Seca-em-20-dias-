@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviso de Cookies</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overflow-x:hidden}
+        .bg-image{position:fixed;top:0;left:0;width:100%;height:100vh;background-image:url('https://i.ibb.co/60YM8zDd/imagem-2026-05-08-172808601.png');background-size:cover;background-position:center;background-repeat:no-repeat;z-index:1}
+        @media(max-width:768px){.bg-image{background-image:url('https://i.ibb.co/6cT3DJzF/imagem-2026-05-08-172941217.png')}}
+        .cookie-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.50);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9999;animation:fadeIn 0.4s ease}
+        .cookie-modal{background:#fff;border-radius:20px;max-width:550px;width:100%;box-shadow:0 20px 40px rgba(0,0,0,.3);overflow:hidden;animation:slideUp .5s ease;position:relative}
+        .cookie-header{padding:32px;text-align:center;background:linear-gradient(135deg,#f8fafc,#e2e8f0);border-bottom:1px solid #e2e8f0}
+        .cookie-header h2{font-size:1.75rem;font-weight:700;color:#1e293b}
+        .cookie-body{padding:32px}
+        .cookie-body p{color:#475569;line-height:1.7;font-size:1rem;margin-bottom:24px}
+        .cookie-buttons{display:grid;gap:12px}
+        .cookie-btn{padding:16px 24px;border:none;border-radius:12px;font-weight:700;font-size:16px;cursor:pointer;transition:all .3s ease;width:100%;font-family:inherit}
+        .btn-aceitar{background:#10b981;color:#ffffff;box-shadow:0 4px 12px #10b98140}
+        .btn-aceitar:hover{transform:translateY(-2px);box-shadow:0 8px 20px #10b98160}
+        .btn-recusar{background:#ef4444;color:#ffffff;box-shadow:0 4px 12px #ef444440}
+        .btn-recusar:hover{transform:translateY(-2px);box-shadow:0 8px 20px #ef444460}
+        .close-btn{position:absolute;top:14px;right:14px;width:32px;height:32px;border:none;background:rgba(0,0,0,.1);border-radius:50%;cursor:pointer;font-size:18px;color:#64748b;display:flex;align-items:center;justify-content:center;transition:all .3s ease;font-family:inherit}
+        .close-btn:hover{background:rgba(0,0,0,.2)}
+        .hidden-content{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+        @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+        @keyframes slideUp{from{opacity:0;transform:translateY(50px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+        @media(max-width:600px){.cookie-modal{border-radius:16px}.cookie-header{padding:24px 20px}.cookie-header h2{font-size:1.5rem}.cookie-body{padding:24px 20px}.cookie-btn{padding:14px 20px;font-size:15px}}
+    </style>
+</head>
+<body>
+    <div class="bg-image"></div>
+    <div class="hidden-content">
+        <h1>Melhor Metodologia para emagrecimento</h1>
+        
+    </div>
+    <div class="cookie-overlay" id="cookieOverlay">
+        <div class="cookie-modal">
+            <button class="close-btn" onclick="redirecionar()" aria-label="Fechar">✕</button>
+            <div class="cookie-header"><h2>🍪 Aviso sobre Cookies</h2></div>
+            <div class="cookie-body">
+                <p>Este site utiliza cookies para melhorar sua experiência de navegação. Ao continuar navegando, você concorda com nossa Política de Privacidade e o uso de cookies.</p>
+                <div class="cookie-buttons">
+                    <button class="cookie-btn btn-aceitar" onclick="redirecionar()">Aceitar e Continuar</button>
+                    <button class="cookie-btn btn-recusar" onclick="redirecionar()">Não Aceitar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function redirecionar(){
+            var url='https://kiwify.app/OECq1ZO?afid=U6MpwF45';
+            try{window.location.replace(url);}catch(e){window.location.href=url;}
+        }
+        window.addEventListener('load',function(){
+            var o=document.getElementById('cookieOverlay');
+            if(!o)return;
+            o.addEventListener('click',function(e){if(e.target===this)redirecionar();});
+            o.querySelectorAll('.cookie-btn,.close-btn').forEach(function(b){
+                b.addEventListener('click',redirecionar);
+            });
+        });
+        document.addEventListener('keydown',function(e){if(e.key==='Escape')redirecionar();});
+    </script>
+</body>
+</html>
